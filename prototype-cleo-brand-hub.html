@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleo's Brand Hub - Prototype Concepts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Earthy, herbal palette inspired by dried botanicals */
+            --sage: #8B9A7D;
+            --sage-light: #C4CEBC;
+            --sage-muted: #E8EBE5;
+            --terracotta: #C4856A;
+            --terracotta-soft: #E8C4B8;
+            --cream: #FAF8F5;
+            --stone: #6B6358;
+            --stone-light: #9A938A;
+            --ink: #2D2A26;
+            --white: #FFFFFF;
+
+            /* Typography */
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: #F5F3F0;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        /* Concept Navigation */
+        .concept-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--ink);
+            color: var(--cream);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 1000;
+            font-size: 13px;
+        }
+
+        .concept-nav button {
+            background: transparent;
+            border: 1px solid var(--stone);
+            color: var(--stone-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-nav button.active {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: var(--white);
+        }
+
+        .concept-nav button:hover:not(.active) {
+            border-color: var(--sage-light);
+            color: var(--sage-light);
+        }
+
+        /* Concept Containers */
+        .concept {
+            display: none;
+            padding-top: 60px;
+        }
+
+        .concept.active {
+            display: block;
+        }
+
+        .concept-label {
+            text-align: center;
+            padding: 20px;
+            background: var(--sage-muted);
+            border-bottom: 1px solid var(--sage-light);
+        }
+
+        .concept-label h2 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--stone);
+            margin-bottom: 4px;
+        }
+
+        .concept-label p {
+            font-size: 12px;
+            color: var(--stone-light);
+        }
+
+        /* Mobile Frame */
+        .mobile-container {
+            max-width: 375px;
+            margin: 20px auto;
+            background: var(--cream);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ==================== */
+        /* CONCEPT A: ONBOARDING */
+        /* ==================== */
+
+        .onboarding-screen {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            padding: 24px 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .onboarding-screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Screen 1: We Found You */
+        .discovery-header {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+        .discovery-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--sage-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .discovery-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--sage);
+        }
+
+        .discovery-header h1 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .discovery-header p {
+            font-size: 14px;
+            color: var(--stone-light);
+        }
+
+        /* Found Sources */
+        .found-sources {
+            margin: 20px 0;
+        }
+
+        .source-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideIn 0.5s ease backwards;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .source-card:nth-child(1) { animation-delay: 0.2s; }
+        .source-card:nth-child(2) { animation-delay: 0.4s; }
+        .source-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .source-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .source-icon.etsy { background: #F56400; }
+        .source-icon.instagram { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
+        .source-icon.web { background: var(--sage); }
+
+        .source-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .source-info {
+            flex: 1;
+        }
+
+        .source-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .source-info p {
+            font-size: 12px;
+            color: var(--stone-light);
+        }
+
+        .source-check {
+            width: 24px;
+            height: 24px;
+            background: var(--sage-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .source-check svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--sage);
+        }
+
+        /* Products Found */
+        .products-found {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .products-found h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--stone-light);
+            margin-bottom: 14px;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .product-tag {
+            background: var(--sage-muted);
+            color: var(--stone);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .product-tag .emoji {
+            font-size: 14px;
+        }
+
+        /* Screen 2: Brand Identity */
+        .brand-identity-section {
+            margin: 20px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .brand-colors {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .brand-colors h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--stone-light);
+            margin-bottom: 12px;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .color-swatch::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--stone-light);
+            white-space: nowrap;
+        }
+
+        .brand-voice {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .brand-voice h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--stone-light);
+            margin-bottom: 12px;
+        }
+
+        .voice-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .voice-trait {
+            background: var(--cream);
+            border: 1px solid var(--sage-light);
+            color: var(--stone);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .brand-quote {
+            background: var(--sage-muted);
+            border-left: 3px solid var(--sage);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .brand-quote p {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-style: italic;
+            color: var(--stone);
+            line-height: 1.6;
+        }
+
+        .brand-quote cite {
+            display: block;
+            font-size: 12px;
+            color: var(--stone-light);
+            margin-top: 8px;
+            font-style: normal;
+        }
+
+        /* Screen 3: Current State */
+        .state-overview {
+            margin: 20px 0;
+        }
+
+        .state-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .state-card.working {
+            border-left: 3px solid var(--sage);
+        }
+
+        .state-card.attention {
+            border-left: 3px solid var(--terracotta);
+        }
+
+        .state-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .state-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .state-card.working .state-indicator { background: var(--sage); }
+        .state-card.attention .state-indicator { background: var(--terracotta); }
+
+        .state-header h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .state-detail {
+            font-size: 13px;
+            color: var(--stone);
+            padding-left: 18px;
+        }
+
+        .state-detail strong {
+            color: var(--ink);
+        }
+
+        .state-metric {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        .state-metric .value {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        .state-metric .label {
+            font-size: 12px;
+            color: var(--stone-light);
+        }
+
+        /* CTA Buttons */
+        .cta-section {
+            margin-top: auto;
+            padding: 20px 0;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--ink);
+            color: var(--cream);
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--stone);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            background: transparent;
+            color: var(--stone);
+            border: 1px solid var(--stone-light);
+            padding: 14px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--stone);
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sage-light);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--sage);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ==================== */
+        /* CONCEPT B: BRAND HUB */
+        /* ==================== */
+
+        .hub-header {
+            background: var(--cream);
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid var(--sage-muted);
+        }
+
+        .hub-greeting {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .greeting-text h1 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .greeting-text p {
+            font-size: 13px;
+            color: var(--stone-light);
+            margin-top: 2px;
+        }
+
+        .brand-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage-light), var(--sage));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Brand Health Strip */
+        .brand-health {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .health-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .health-item:not(:last-child) {
+            border-right: 1px solid var(--sage-muted);
+        }
+
+        .health-value {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .health-value.positive { color: var(--sage); }
+        .health-value.attention { color: var(--terracotta); }
+
+        .health-label {
+            font-size: 11px;
+            color: var(--stone-light);
+            margin-top: 2px;
+        }
+
+        /* Main Content */
+        .hub-content {
+            padding: 20px;
+        }
+
+        /* Insight Card - The "Donna" moment */
+        .insight-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid var(--sage-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sage), var(--sage-light));
+        }
+
+        .insight-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--sage-muted);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--sage);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .insight-label svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--sage);
+        }
+
+        .insight-content h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .insight-content p {
+            font-size: 13px;
+            color: var(--stone);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .insight-evidence {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .evidence-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .evidence-row:not(:last-child) {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--sage-muted);
+        }
+
+        .evidence-label {
+            color: var(--stone);
+        }
+
+        .evidence-value {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .evidence-value.highlight {
+            color: var(--sage);
+        }
+
+        .insight-action {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-insight {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-insight.primary {
+            background: var(--ink);
+            color: var(--cream);
+            border: none;
+        }
+
+        .btn-insight.secondary {
+            background: transparent;
+            color: var(--stone);
+            border: 1px solid var(--stone-light);
+        }
+
+        /* Opportunity Card - The unlaunched tinctures */
+        .opportunity-card {
+            background: linear-gradient(135deg, var(--terracotta-soft) 0%, var(--cream) 100%);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid var(--terracotta-soft);
+        }
+
+        .opportunity-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(196, 133, 106, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .opportunity-content h3 {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .opportunity-content p {
+            font-size: 13px;
+            color: var(--stone);
+            margin-bottom: 12px;
+        }
+
+        .opportunity-cta {
+            font-size: 13px;
+            color: var(--terracotta);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .opportunity-cta svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--terracotta);
+        }
+
+        /* What's Working Section */
+        .working-section {
+            margin-top: 24px;
+        }
+
+        .working-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .working-header h2 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .working-header a {
+            font-size: 12px;
+            color: var(--sage);
+            text-decoration: none;
+        }
+
+        .attribution-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--sage-muted);
+            display: flex;
+            gap: 12px;
+        }
+
+        .attribution-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            background: var(--sage-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .attribution-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .attribution-info h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .attribution-info p {
+            font-size: 12px;
+            color: var(--stone-light);
+        }
+
+        .attribution-result {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .attribution-result .value {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        .attribution-result .label {
+            font-size: 10px;
+            color: var(--stone-light);
+            text-transform: uppercase;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: var(--white);
+            border-top: 1px solid var(--sage-muted);
+            padding: 12px 20px 28px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--stone-light);
+            text-decoration: none;
+            font-size: 10px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--sage);
+        }
+
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .nav-item.active svg {
+            stroke: var(--sage);
+        }
+
+        /* Refinement Section for Onboarding */
+        .refinement-section {
+            margin: 20px 0;
+        }
+
+        .refinement-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--sage-muted);
+        }
+
+        .refinement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .refinement-header h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .refinement-edit {
+            font-size: 12px;
+            color: var(--sage);
+            cursor: pointer;
+        }
+
+        .refinement-content {
+            font-size: 13px;
+            color: var(--stone);
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 375px) {
+            .mobile-container {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Concept Navigation -->
+    <nav class="concept-nav">
+        <button class="active" onclick="showConcept('a')">Concept A: Onboarding</button>
+        <button onclick="showConcept('b')">Concept B: Brand Hub</button>
+    </nav>
+
+    <!-- CONCEPT A: Onboarding Flow -->
+    <div id="concept-a" class="concept active">
+        <div class="concept-label">
+            <h2>Concept A — Brand Discovery Onboarding</h2>
+            <p>First-time experience: "We found you and we get you"</p>
+        </div>
+
+        <div class="mobile-container">
+            <!-- Screen 1: We Found You -->
+            <div id="screen-1" class="onboarding-screen active">
+                <div class="discovery-header">
+                    <div class="discovery-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <h1>We found you, Cleo</h1>
+                    <p>Here's what we discovered about your brand</p>
+                </div>
+
+                <div class="found-sources">
+                    <div class="source-card">
+                        <div class="source-icon etsy">
+                            <svg viewBox="0 0 24 24"><path d="M8 4h8c.5 0 1 .5 1 1v10c0 .5-.5 1-1 1H8c-.5 0-1-.5-1-1V5c0-.5.5-1 1-1z"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>Your Etsy Shop</h3>
+                            <p>47 products · 156 reviews · 4.9★</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="white"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#ig)" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>@cleosherbalwellness</h3>
+                            <p>892 followers · 234 posts</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon web">
+                            <svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="white" stroke-width="2"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>Bristol Markets</h3>
+                            <p>St Nicholas Market · Monthly</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products-found">
+                    <h3>Your products</h3>
+                    <div class="product-tags">
+                        <span class="product-tag"><span class="emoji">🍵</span> Loose leaf teas</span>
+                        <span class="product-tag"><span class="emoji">🍫</span> Herbal chocolates</span>
+                        <span class="product-tag"><span class="emoji">🧴</span> Natural cosmetics</span>
+                        <span class="product-tag"><span class="emoji">🌿</span> Tinctures</span>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="goToScreen(2)">That's me</button>
+                    <button class="btn-secondary">Something's not right</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot active"></span>
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 2: Brand Identity -->
+            <div id="screen-2" class="onboarding-screen">
+                <div class="discovery-header" style="padding: 24px 0 20px;">
+                    <h1>Your brand essence</h1>
+                    <p>What makes you, you</p>
+                </div>
+
+                <div class="brand-identity-section">
+                    <div class="brand-colors">
+                        <h4>Your colour palette</h4>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background: #8B9A7D;" data-name="Sage"></div>
+                            <div class="color-swatch" style="background: #E8D5C4;" data-name="Cream"></div>
+                            <div class="color-swatch" style="background: #6B5B4F;" data-name="Earth"></div>
+                            <div class="color-swatch" style="background: #C4A77D;" data-name="Honey"></div>
+                        </div>
+                    </div>
+
+                    <div class="brand-voice">
+                        <h4>Your voice</h4>
+                        <div class="voice-traits">
+                            <span class="voice-trait">Warm & nurturing</span>
+                            <span class="voice-trait">Knowledgeable</span>
+                            <span class="voice-trait">Grounded</span>
+                            <span class="voice-trait">Authentic</span>
+                            <span class="voice-trait">Never salesy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-quote">
+                    <p>"Handcrafted with intention for your wellbeing journey"</p>
+                    <cite>— From your Etsy about section</cite>
+                </div>
+
+                <div class="refinement-section">
+                    <div class="refinement-item">
+                        <div class="refinement-header">
+                            <h4>Your values</h4>
+                            <span class="refinement-edit">Refine →</span>
+                        </div>
+                        <div class="refinement-content">
+                            Natural ingredients · Small batch · Sustainable packaging · Bristol-made
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="goToScreen(3)">This feels right</button>
+                    <button class="btn-secondary">Let me adjust</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot active"></span>
+                        <span class="progress-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Current State -->
+            <div id="screen-3" class="onboarding-screen">
+                <div class="discovery-header" style="padding: 24px 0 20px;">
+                    <h1>Where you stand</h1>
+                    <p>An honest look at what's working</p>
+                </div>
+
+                <div class="state-overview">
+                    <div class="state-card working">
+                        <div class="state-header">
+                            <span class="state-indicator"></span>
+                            <h4>What's actually working</h4>
+                        </div>
+                        <div class="state-detail">
+                            Your <strong>abandoned cart emails</strong> on Etsy are your best converter
+                        </div>
+                        <div class="state-metric">
+                            <span class="value">23%</span>
+                            <span class="label">recovery rate (above average)</span>
+                        </div>
+                    </div>
+
+                    <div class="state-card working">
+                        <div class="state-header">
+                            <span class="state-indicator"></span>
+                            <h4>Your strongest product</h4>
+                        </div>
+                        <div class="state-detail">
+                            <strong>Calm & Restore tea blend</strong> drives 34% of your Etsy revenue
+                        </div>
+                        <div class="state-metric">
+                            <span class="value">£847</span>
+                            <span class="label">last 90 days</span>
+                        </div>
+                    </div>
+
+                    <div class="state-card attention">
+                        <div class="state-header">
+                            <span class="state-indicator"></span>
+                            <h4>Needs attention</h4>
+                        </div>
+                        <div class="state-detail">
+                            Your Instagram posts get engagement, but we can't trace any sales back to them yet
+                        </div>
+                    </div>
+
+                    <div class="state-card attention">
+                        <div class="state-header">
+                            <span class="state-indicator"></span>
+                            <h4>Hidden opportunity</h4>
+                        </div>
+                        <div class="state-detail">
+                            You have <strong>tincture products</strong> ready but not listed. Your tea customers often search for tinctures too.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="alert('→ Goes to Brand Hub home state')">Let's grow together</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot active"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONCEPT B: Brand Hub Home -->
+    <div id="concept-b" class="concept">
+        <div class="concept-label">
+            <h2>Concept B — Brand Hub Home State</h2>
+            <p>Daily view: "My marketing is handled, I'm in control"</p>
+        </div>
+
+        <div class="mobile-container" style="padding-bottom: 100px;">
+            <header class="hub-header">
+                <div class="hub-greeting">
+                    <div class="greeting-text">
+                        <h1>Morning, Cleo</h1>
+                        <p>Your brand is healthy this week</p>
+                    </div>
+                    <div class="brand-avatar">C</div>
+                </div>
+
+                <div class="brand-health">
+                    <div class="health-item">
+                        <div class="health-value positive">+12%</div>
+                        <div class="health-label">Shop views</div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-value">£234</div>
+                        <div class="health-label">This week</div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-value attention">3</div>
+                        <div class="health-label">Need you</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="hub-content">
+                <!-- Primary Insight - The "Donna" moment -->
+                <div class="insight-card">
+                    <div class="insight-label">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        Noticed something
+                    </div>
+                    <div class="insight-content">
+                        <h3>Your Calm & Restore tea is trending</h3>
+                        <p>It's been saved 18 times this week — more than usual. January seems to be your season for calming blends.</p>
+
+                        <div class="insight-evidence">
+                            <div class="evidence-row">
+                                <span class="evidence-label">Saves this week</span>
+                                <span class="evidence-value highlight">18 (↑ 3x)</span>
+                            </div>
+                            <div class="evidence-row">
+                                <span class="evidence-label">Conversion potential</span>
+                                <span class="evidence-value">~£120-180</span>
+                            </div>
+                        </div>
+
+                        <div class="insight-action">
+                            <button class="btn-insight primary">Nudge these savers</button>
+                            <button class="btn-insight secondary">Not now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opportunity Card - The unlaunched tinctures -->
+                <div class="opportunity-card">
+                    <div class="opportunity-label">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        When you're ready
+                    </div>
+                    <div class="opportunity-content">
+                        <h3>Your tinctures are waiting</h3>
+                        <p>I know launching feels like a lot. Whenever you're ready, I can help make it feel natural — not pushy.</p>
+                        <div class="opportunity-cta">
+                            Tell me more
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What's Working Section -->
+                <section class="working-section">
+                    <div class="working-header">
+                        <h2>What's working</h2>
+                        <a href="#">See all →</a>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">🛒</div>
+                        <div class="attribution-info">
+                            <h4>Abandoned cart emails</h4>
+                            <p>Etsy auto-send · 23% recovery</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">£89</div>
+                            <div class="label">This month</div>
+                        </div>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">📸</div>
+                        <div class="attribution-info">
+                            <h4>"Behind the blend" post</h4>
+                            <p>Instagram · Jan 28</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">£34</div>
+                            <div class="label">Traced sales</div>
+                        </div>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">❤️</div>
+                        <div class="attribution-info">
+                            <h4>Favourites reminder</h4>
+                            <p>Etsy auto-send · 8 converted</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">£156</div>
+                            <div class="label">This month</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Home
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Create
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Results
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    Brand
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        function showConcept(concept) {
+            // Update nav buttons
+            document.querySelectorAll('.concept-nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide concepts
+            document.querySelectorAll('.concept').forEach(c => {
+                c.classList.remove('active');
+            });
+            document.getElementById('concept-' + concept).classList.add('active');
+        }
+
+        function goToScreen(screenNum) {
+            document.querySelectorAll('.onboarding-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('screen-' + screenNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus's Brand Hub - Service Professional Variation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Professional, confident palette */
+            --navy: #1a2744;
+            --navy-light: #2d3f5f;
+            --slate: #64748b;
+            --slate-light: #94a3b8;
+            --sky: #0ea5e9;
+            --sky-soft: #e0f2fe;
+            --amber: #f59e0b;
+            --amber-soft: #fef3c7;
+            --cream: #fafafa;
+            --white: #ffffff;
+            --ink: #0f172a;
+
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: #f1f5f9;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .concept-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            color: var(--cream);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 1000;
+            font-size: 13px;
+        }
+
+        .concept-nav button {
+            background: transparent;
+            border: 1px solid var(--slate);
+            color: var(--slate-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-nav button.active {
+            background: var(--sky);
+            border-color: var(--sky);
+            color: var(--white);
+        }
+
+        .concept {
+            display: none;
+            padding-top: 60px;
+        }
+
+        .concept.active { display: block; }
+
+        .concept-label {
+            text-align: center;
+            padding: 20px;
+            background: var(--sky-soft);
+            border-bottom: 1px solid #bae6fd;
+        }
+
+        .concept-label h2 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .concept-label p {
+            font-size: 12px;
+            color: var(--slate);
+        }
+
+        .mobile-container {
+            max-width: 375px;
+            margin: 20px auto;
+            background: var(--white);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Onboarding Screens */
+        .onboarding-screen {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            padding: 24px 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .onboarding-screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .discovery-header {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+        .discovery-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--sky-soft);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .discovery-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--sky);
+        }
+
+        .discovery-header h1 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .discovery-header p {
+            font-size: 14px;
+            color: var(--slate);
+        }
+
+        /* Found Sources */
+        .found-sources { margin: 20px 0; }
+
+        .source-card {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideIn 0.5s ease backwards;
+            border: 1px solid #e2e8f0;
+        }
+
+        .source-card:nth-child(1) { animation-delay: 0.2s; }
+        .source-card:nth-child(2) { animation-delay: 0.4s; }
+        .source-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .source-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .source-icon.linkedin { background: #0077b5; }
+        .source-icon.calendly { background: #006bff; }
+        .source-icon.web { background: var(--navy); }
+
+        .source-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .source-info { flex: 1; }
+
+        .source-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .source-info p {
+            font-size: 12px;
+            color: var(--slate);
+        }
+
+        .source-check {
+            width: 24px;
+            height: 24px;
+            background: var(--sky-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .source-check svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--sky);
+        }
+
+        /* Services Found */
+        .services-found {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .services-found h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate);
+            margin-bottom: 14px;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .service-tag {
+            background: var(--sky-soft);
+            color: var(--navy);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Brand Identity Screen */
+        .brand-positioning {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .brand-positioning h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .positioning-statement {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .positioning-evidence {
+            font-size: 12px;
+            color: var(--slate);
+            font-style: italic;
+        }
+
+        .brand-voice {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .brand-voice h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .voice-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .voice-trait {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            color: var(--navy);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .brand-quote {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        .brand-quote p {
+            font-family: var(--font-display);
+            font-size: 17px;
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .brand-quote cite {
+            display: block;
+            font-size: 12px;
+            color: var(--slate-light);
+            margin-top: 10px;
+            font-style: normal;
+        }
+
+        /* CTAs */
+        .cta-section {
+            margin-top: auto;
+            padding: 20px 0;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover { background: var(--navy-light); }
+
+        .btn-secondary {
+            width: 100%;
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--sky);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Hub Header */
+        .hub-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 20px 20px 24px;
+            color: var(--white);
+        }
+
+        .hub-greeting {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .greeting-text h1 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .greeting-text p {
+            font-size: 13px;
+            color: var(--slate-light);
+            margin-top: 4px;
+        }
+
+        .brand-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky) 0%, #38bdf8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* Brand Health */
+        .brand-health {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .health-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .health-item:not(:last-child) {
+            border-right: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .health-value {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .health-value.positive { color: #4ade80; }
+        .health-value.attention { color: var(--amber); }
+
+        .health-label {
+            font-size: 11px;
+            color: var(--slate-light);
+            margin-top: 2px;
+        }
+
+        /* Hub Content */
+        .hub-content { padding: 20px; }
+
+        /* Insight Card */
+        .insight-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sky), #38bdf8);
+        }
+
+        .insight-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--sky-soft);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--sky);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .insight-content h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .insight-content p {
+            font-size: 13px;
+            color: var(--slate);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .insight-evidence {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .evidence-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .evidence-row:not(:last-child) {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .evidence-label { color: var(--slate); }
+
+        .evidence-value {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .evidence-value.highlight { color: var(--sky); }
+
+        .insight-action {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-insight {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-insight.primary {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-insight.secondary {
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Opportunity Card */
+        .opportunity-card {
+            background: linear-gradient(135deg, var(--amber-soft) 0%, var(--white) 100%);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid #fde68a;
+        }
+
+        .opportunity-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #b45309;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .opportunity-content h3 {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .opportunity-content p {
+            font-size: 13px;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .opportunity-cta {
+            font-size: 13px;
+            color: #b45309;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        /* Working Section */
+        .working-section { margin-top: 24px; }
+
+        .working-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .working-header h2 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .working-header a {
+            font-size: 12px;
+            color: var(--sky);
+            text-decoration: none;
+        }
+
+        .attribution-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+        }
+
+        .attribution-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            background: var(--sky-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .attribution-info { flex: 1; min-width: 0; }
+
+        .attribution-info h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .attribution-info p {
+            font-size: 12px;
+            color: var(--slate);
+        }
+
+        .attribution-result {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .attribution-result .value {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--sky);
+        }
+
+        .attribution-result .label {
+            font-size: 10px;
+            color: var(--slate);
+            text-transform: uppercase;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 375px;
+            background: var(--white);
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 20px 28px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 10px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item.active { color: var(--sky); }
+
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="concept-nav">
+        <button class="active" onclick="showConcept('a')">Concept A: Onboarding</button>
+        <button onclick="showConcept('b')">Concept B: Brand Hub</button>
+    </nav>
+
+    <!-- CONCEPT A: Onboarding -->
+    <div id="concept-a" class="concept active">
+        <div class="concept-label">
+            <h2>Service Professional Variation — Marcus, Executive Coach</h2>
+            <p>Testing: Does brand-first work for services, not just products?</p>
+        </div>
+
+        <div class="mobile-container">
+            <div id="screen-1" class="onboarding-screen active">
+                <div class="discovery-header">
+                    <div class="discovery-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <h1>We found you, Marcus</h1>
+                    <p>Here's what we discovered about your practice</p>
+                </div>
+
+                <div class="found-sources">
+                    <div class="source-card">
+                        <div class="source-icon linkedin">
+                            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" fill="white"/><rect x="2" y="9" width="4" height="12" fill="white"/><circle cx="4" cy="4" r="2" fill="white"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>LinkedIn Profile</h3>
+                            <p>2,847 followers · 89 posts</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon calendly">
+                            <svg viewBox="0 0 24 24" fill="white"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="white" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="white" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="white" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="white" stroke-width="2"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>Calendly Booking</h3>
+                            <p>Discovery calls · Strategy sessions</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon web">
+                            <svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="white" stroke-width="2"/></svg>
+                        </div>
+                        <div class="source-info">
+                            <h3>marcuswright.coach</h3>
+                            <p>Website · Testimonials</p>
+                        </div>
+                        <div class="source-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services-found">
+                    <h3>Your services</h3>
+                    <div class="service-tags">
+                        <span class="service-tag">🎯 Executive coaching</span>
+                        <span class="service-tag">👥 Leadership workshops</span>
+                        <span class="service-tag">📈 Strategy sessions</span>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="goToScreen(2)">That's me</button>
+                    <button class="btn-secondary">Something's not right</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot active"></span>
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 2: Brand Identity -->
+            <div id="screen-2" class="onboarding-screen">
+                <div class="discovery-header" style="padding: 24px 0 20px;">
+                    <h1>Your brand essence</h1>
+                    <p>What makes you, you</p>
+                </div>
+
+                <div class="brand-positioning">
+                    <h4>Your positioning</h4>
+                    <p class="positioning-statement">"I help high-performers lead without burning out"</p>
+                    <p class="positioning-evidence">— We found this theme across 23 of your LinkedIn posts</p>
+                </div>
+
+                <div class="brand-voice">
+                    <h4>Your voice</h4>
+                    <div class="voice-traits">
+                        <span class="voice-trait">Direct & clear</span>
+                        <span class="voice-trait">Empathetic</span>
+                        <span class="voice-trait">Evidence-based</span>
+                        <span class="voice-trait">No fluff</span>
+                        <span class="voice-trait">Actionable</span>
+                    </div>
+                </div>
+
+                <div class="brand-quote">
+                    <p>"Leadership isn't about having all the answers. It's about asking better questions."</p>
+                    <cite>— Your most engaged LinkedIn post (847 likes)</cite>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="goToScreen(3)">This feels right</button>
+                    <button class="btn-secondary">Let me adjust</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot active"></span>
+                        <span class="progress-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Current State -->
+            <div id="screen-3" class="onboarding-screen">
+                <div class="discovery-header" style="padding: 24px 0 20px;">
+                    <h1>Where you stand</h1>
+                    <p>An honest look at what's working</p>
+                </div>
+
+                <div style="margin: 20px 0;">
+                    <div style="background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 3px solid var(--sky); border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--sky);"></span>
+                            <h4 style="font-size: 13px; font-weight: 500;">What's actually working</h4>
+                        </div>
+                        <p style="font-size: 13px; color: var(--slate); padding-left: 18px;">Your <strong style="color: var(--ink);">LinkedIn posts about burnout</strong> consistently outperform everything else</p>
+                        <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px; padding-left: 18px;">
+                            <span style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--sky);">4.2x</span>
+                            <span style="font-size: 12px; color: var(--slate);">more engagement than average</span>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 3px solid var(--sky); border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--sky);"></span>
+                            <h4 style="font-size: 13px; font-weight: 500;">Your client path</h4>
+                        </div>
+                        <p style="font-size: 13px; color: var(--slate); padding-left: 18px;"><strong style="color: var(--ink);">LinkedIn → Website → Discovery call</strong> is your strongest funnel</p>
+                        <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px; padding-left: 18px;">
+                            <span style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--sky);">67%</span>
+                            <span style="font-size: 12px; color: var(--slate);">of clients found you this way</span>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 3px solid var(--amber); border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--amber);"></span>
+                            <h4 style="font-size: 13px; font-weight: 500;">Needs attention</h4>
+                        </div>
+                        <p style="font-size: 13px; color: var(--slate); padding-left: 18px;">You haven't posted in <strong style="color: var(--ink);">12 days</strong>. Your audience engagement drops 40% after gaps like this.</p>
+                    </div>
+
+                    <div style="background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 12px; border-left: 3px solid var(--amber); border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--amber);"></span>
+                            <h4 style="font-size: 13px; font-weight: 500;">Hidden opportunity</h4>
+                        </div>
+                        <p style="font-size: 13px; color: var(--slate); padding-left: 18px;">You mention your <strong style="color: var(--ink);">group workshops</strong> but they're not on your website or Calendly. 3 people asked about them last month.</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="btn-primary" onclick="alert('→ Goes to Brand Hub')">Let's grow together</button>
+                    <div class="progress-dots">
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot"></span>
+                        <span class="progress-dot active"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONCEPT B: Brand Hub -->
+    <div id="concept-b" class="concept">
+        <div class="concept-label">
+            <h2>Service Professional Hub — Daily View</h2>
+            <p>Testing: How does "brand health" work for services vs products?</p>
+        </div>
+
+        <div class="mobile-container" style="padding-bottom: 100px;">
+            <header class="hub-header">
+                <div class="hub-greeting">
+                    <div class="greeting-text">
+                        <h1>Morning, Marcus</h1>
+                        <p>Your visibility is strong this week</p>
+                    </div>
+                    <div class="brand-avatar">M</div>
+                </div>
+
+                <div class="brand-health">
+                    <div class="health-item">
+                        <div class="health-value positive">+34%</div>
+                        <div class="health-label">Profile views</div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-value">3</div>
+                        <div class="health-label">Discovery calls</div>
+                    </div>
+                    <div class="health-item">
+                        <div class="health-value attention">12d</div>
+                        <div class="health-label">Since last post</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="hub-content">
+                <div class="insight-card">
+                    <div class="insight-label">💡 Noticed something</div>
+                    <div class="insight-content">
+                        <h3>Your audience is asking about burnout again</h3>
+                        <p>Q1 is when executives hit walls. Your last burnout post got 847 likes — seems like the right time to revisit this topic.</p>
+
+                        <div class="insight-evidence">
+                            <div class="evidence-row">
+                                <span class="evidence-label">Related searches up</span>
+                                <span class="evidence-value highlight">+127% this month</span>
+                            </div>
+                            <div class="evidence-row">
+                                <span class="evidence-label">Your authority score</span>
+                                <span class="evidence-value">Top 5% on this topic</span>
+                            </div>
+                        </div>
+
+                        <div class="insight-action">
+                            <button class="btn-insight primary">Draft a post</button>
+                            <button class="btn-insight secondary">Not now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-label">🎯 When you're ready</div>
+                    <div class="opportunity-content">
+                        <h3>Your workshops could be listed</h3>
+                        <p>People keep asking. When you're ready, I can help you create a simple landing page and booking flow — takes 10 minutes.</p>
+                        <div class="opportunity-cta">Tell me more →</div>
+                    </div>
+                </div>
+
+                <section class="working-section">
+                    <div class="working-header">
+                        <h2>What's working</h2>
+                        <a href="#">See all →</a>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">💼</div>
+                        <div class="attribution-info">
+                            <h4>"Leadership isn't..." post</h4>
+                            <p>LinkedIn · Dec 15</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">2</div>
+                            <div class="label">Clients</div>
+                        </div>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">🔗</div>
+                        <div class="attribution-info">
+                            <h4>Website testimonials page</h4>
+                            <p>Viewed before 80% of bookings</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">12</div>
+                            <div class="label">Conversions</div>
+                        </div>
+                    </div>
+
+                    <div class="attribution-card">
+                        <div class="attribution-thumb">📧</div>
+                        <div class="attribution-info">
+                            <h4>Newsletter</h4>
+                            <p>Monthly insights · 423 subs</p>
+                        </div>
+                        <div class="attribution-result">
+                            <div class="value">38%</div>
+                            <div class="label">Open rate</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Home
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Create
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    Results
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Brand
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        function showConcept(concept) {
+            document.querySelectorAll('.concept-nav button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.concept').forEach(c => c.classList.remove('active'));
+            document.getElementById('concept-' + concept).classList.add('active');
+        }
+
+        function goToScreen(screenNum) {
+            document.querySelectorAll('.onboarding-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + screenNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
