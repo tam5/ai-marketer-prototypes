@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>Brand Pulse - Cleo's Herbal Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A7D;
+            --cream: #FAF8F5;
+            --earth: #6B5B4F;
+            --honey: #C4A77D;
+            --sage-light: rgba(139, 154, 125, 0.12);
+            --success: #7DB88B;
+            --warning: #D4A853;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F3EE;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 375px;
+            min-height: 100vh;
+            background: var(--cream);
+        }
+        
+        /* Header */
+        .header {
+            padding: 24px 20px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .brand-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .brand-info h1 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .brand-info span {
+            font-size: 11px;
+            color: var(--sage);
+        }
+        
+        .pulse-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(125, 184, 139, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        
+        .pulse-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        /* Overall Health Score */
+        .health-hero {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .score-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 16px;
+        }
+        
+        .score-ring svg {
+            transform: rotate(-90deg);
+        }
+        
+        .score-ring circle {
+            fill: none;
+            stroke-width: 12;
+        }
+        
+        .score-ring .bg {
+            stroke: rgba(139, 154, 125, 0.15);
+        }
+        
+        .score-ring .progress {
+            stroke: url(#scoreGradient);
+            stroke-linecap: round;
+            stroke-dasharray: 408;
+            stroke-dashoffset: 45;
+        }
+        
+        .score-value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .score-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--earth);
+            line-height: 1;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--sage);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .health-summary {
+            font-size: 14px;
+            color: var(--earth);
+            max-width: 260px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .health-summary strong {
+            color: var(--sage);
+        }
+        
+        /* Vital Signs Grid */
+        .vitals-section {
+            padding: 0 20px 24px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+        
+        .time-badge {
+            font-size: 10px;
+            color: var(--earth);
+            background: var(--sage-light);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+        
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .vital-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            position: relative;
+        }
+        
+        .vital-card.full-width {
+            grid-column: span 2;
+        }
+        
+        .vital-icon {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .vital-label {
+            font-size: 11px;
+            color: var(--sage);
+            margin-bottom: 4px;
+        }
+        
+        .vital-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .vital-value small {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--sage);
+        }
+        
+        .vital-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+        
+        .vital-trend.up {
+            color: var(--success);
+            background: rgba(125, 184, 139, 0.12);
+        }
+        
+        .vital-trend.steady {
+            color: var(--honey);
+            background: rgba(196, 167, 125, 0.15);
+        }
+        
+        /* Mini Chart */
+        .mini-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 32px;
+            margin-top: 10px;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: var(--sage);
+            border-radius: 2px;
+            opacity: 0.4;
+        }
+        
+        .chart-bar:last-child {
+            opacity: 1;
+        }
+        
+        /* Identity Strength */
+        .identity-section {
+            padding: 24px 20px;
+            background: white;
+        }
+        
+        .identity-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .identity-metric {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .metric-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--sage-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .metric-content {
+            flex: 1;
+        }
+        
+        .metric-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        
+        .metric-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .metric-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--sage);
+        }
+        
+        .metric-bar {
+            height: 6px;
+            background: var(--sage-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--sage), var(--honey));
+        }
+        
+        /* Product Performance */
+        .products-section {
+            padding: 24px 20px;
+        }
+        
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px;
+            border-radius: 14px;
+        }
+        
+        .product-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--earth);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .product-stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        
+        .product-stat {
+            font-size: 11px;
+            color: var(--sage);
+        }
+        
+        .product-stat strong {
+            color: var(--earth);
+        }
+        
+        .product-health {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(125, 184, 139, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        /* AI Recommendation */
+        .ai-section {
+            margin: 0 20px 24px;
+            background: linear-gradient(135deg, rgba(139, 154, 125, 0.15) 0%, rgba(196, 167, 125, 0.15) 100%);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(139, 154, 125, 0.2);
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .ai-badge {
+            background: var(--sage);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .ai-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--earth);
+        }
+        
+        .ai-content {
+            font-size: 14px;
+            color: var(--earth);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        
+        .ai-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--earth);
+            color: var(--cream);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+        
+        /* Weekly Goals */
+        .goals-section {
+            padding: 0 20px 24px;
+        }
+        
+        .goals-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--sage-light);
+        }
+        
+        .goal-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .goal-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .goal-check.done {
+            background: var(--sage);
+            color: white;
+            font-size: 12px;
+        }
+        
+        .goal-text {
+            flex: 1;
+            font-size: 13px;
+            color: var(--earth);
+        }
+        
+        .goal-text.completed {
+            text-decoration: line-through;
+            color: var(--sage);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--sage-light);
+        }
+        
+        .last-updated {
+            font-size: 11px;
+            color: var(--sage);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand-mark">
+                <div class="brand-avatar">🌿</div>
+                <div class="brand-info">
+                    <h1>Cleo's Herbal Wellness</h1>
+                    <span>Brand Health Dashboard</span>
+                </div>
+            </div>
+            <div class="pulse-indicator">
+                <span class="pulse-dot"></span>
+                <span class="pulse-text">Healthy</span>
+            </div>
+        </header>
+        
+        <!-- Overall Health Score -->
+        <section class="health-hero">
+            <div class="score-ring">
+                <svg width="160" height="160">
+                    <defs>
+                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8B9A7D"/>
+                            <stop offset="100%" style="stop-color:#C4A77D"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="bg" cx="80" cy="80" r="65"/>
+                    <circle class="progress" cx="80" cy="80" r="65"/>
+                </svg>
+                <div class="score-value">
+                    <span class="score-number">89</span>
+                    <span class="score-label">Brand Health</span>
+                </div>
+            </div>
+            <p class="health-summary">Your brand is <strong>thriving</strong>. Voice consistency is excellent and customers love your authenticity.</p>
+        </section>
+        
+        <!-- Vital Signs -->
+        <section class="vitals-section">
+            <div class="section-header">
+                <span class="section-title">Vital Signs</span>
+                <span class="time-badge">Last 30 days</span>
+            </div>
+            <div class="vitals-grid">
+                <div class="vital-card">
+                    <div class="vital-icon">👥</div>
+                    <div class="vital-label">Audience Growth</div>
+                    <div class="vital-value">+127</div>
+                    <div class="vital-trend up">↑ 18% vs last month</div>
+                </div>
+                <div class="vital-card">
+                    <div class="vital-icon">💬</div>
+                    <div class="vital-label">Engagement Rate</div>
+                    <div class="vital-value">6.2<small>%</small></div>
+                    <div class="vital-trend up">↑ Above average</div>
+                </div>
+                <div class="vital-card">
+                    <div class="vital-icon">⭐</div>
+                    <div class="vital-label">Review Score</div>
+                    <div class="vital-value">4.9</div>
+                    <div class="vital-trend steady">→ Steady</div>
+                </div>
+                <div class="vital-card">
+                    <div class="vital-icon">🔄</div>
+                    <div class="vital-label">Repeat Customers</div>
+                    <div class="vital-value">68<small>%</small></div>
+                    <div class="vital-trend up">↑ Excellent</div>
+                </div>
+                <div class="vital-card full-width">
+                    <div class="vital-icon">📦</div>
+                    <div class="vital-label">Sales This Month</div>
+                    <div class="vital-value">£1,847</div>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 40%"></div>
+                        <div class="chart-bar" style="height: 55%"></div>
+                        <div class="chart-bar" style="height: 45%"></div>
+                        <div class="chart-bar" style="height: 70%"></div>
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 85%"></div>
+                        <div class="chart-bar" style="height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Identity Strength -->
+        <section class="identity-section">
+            <div class="section-header">
+                <span class="section-title">Identity Strength</span>
+            </div>
+            <div class="identity-grid">
+                <div class="identity-metric">
+                    <div class="metric-icon">🎨</div>
+                    <div class="metric-content">
+                        <div class="metric-header">
+                            <span class="metric-name">Visual Consistency</span>
+                            <span class="metric-value">92%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="identity-metric">
+                    <div class="metric-icon">✍️</div>
+                    <div class="metric-content">
+                        <div class="metric-header">
+                            <span class="metric-name">Voice Consistency</span>
+                            <span class="metric-value">88%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="identity-metric">
+                    <div class="metric-icon">💎</div>
+                    <div class="metric-content">
+                        <div class="metric-header">
+                            <span class="metric-name">Values Alignment</span>
+                            <span class="metric-value">95%</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Product Performance -->
+        <section class="products-section">
+            <div class="section-header">
+                <span class="section-title">Product Performance</span>
+            </div>
+            <div class="product-list">
+                <div class="product-row">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=200&q=80" alt="Tea" class="product-thumb">
+                    <div class="product-info">
+                        <div class="product-name">Calm & Restore Tea</div>
+                        <div class="product-stats">
+                            <span class="product-stat"><strong>47</strong> sold</span>
+                            <span class="product-stat"><strong>12</strong> reviews</span>
+                        </div>
+                    </div>
+                    <div class="product-health">96</div>
+                </div>
+                <div class="product-row">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=200&q=80" alt="Tincture" class="product-thumb">
+                    <div class="product-info">
+                        <div class="product-name">Sleep Tincture</div>
+                        <div class="product-stats">
+                            <span class="product-stat"><strong>28</strong> sold</span>
+                            <span class="product-stat"><strong>8</strong> reviews</span>
+                        </div>
+                    </div>
+                    <div class="product-health">91</div>
+                </div>
+                <div class="product-row">
+                    <img src="https://images.unsplash.com/photo-1606787364406-a3cdf06c6d0c?w=200&q=80" alt="Chocolates" class="product-thumb">
+                    <div class="product-info">
+                        <div class="product-name">Lavender Truffles</div>
+                        <div class="product-stats">
+                            <span class="product-stat"><strong>23</strong> waitlist</span>
+                            <span class="product-stat">🔥 Hot</span>
+                        </div>
+                    </div>
+                    <div class="product-health">—</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AI Recommendation -->
+        <div class="ai-section">
+            <div class="ai-header">
+                <span class="ai-badge">✨ Insight</span>
+                <span class="ai-title">Based on your vitals</span>
+            </div>
+            <p class="ai-content">Your engagement spikes when you share behind-the-scenes content. Your sourcing stories get <strong>3x more saves</strong>. Post about your Somerset herb supplier this week?</p>
+            <a href="#" class="ai-action">Create Post →</a>
+        </div>
+        
+        <!-- Weekly Goals -->
+        <section class="goals-section">
+            <div class="section-header">
+                <span class="section-title">This Week's Goals</span>
+            </div>
+            <div class="goals-card">
+                <div class="goal-item">
+                    <div class="goal-check done">✓</div>
+                    <span class="goal-text completed">Post 3 times on Instagram</span>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-check done">✓</div>
+                    <span class="goal-text completed">Reply to all Etsy messages</span>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-check"></div>
+                    <span class="goal-text">Share a customer testimonial</span>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-check"></div>
+                    <span class="goal-text">Update product descriptions</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="last-updated">Last updated 2 hours ago · Next check in 4h</p>
+        </footer>
+    </div>
+</body>
+</html>

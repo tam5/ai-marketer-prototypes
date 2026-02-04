@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>Brand Canvas - Cleo's Herbal Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A7D;
+            --cream: #FAF8F5;
+            --earth: #6B5B4F;
+            --honey: #C4A77D;
+            --sage-light: rgba(139, 154, 125, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--earth);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 375px;
+            min-height: 100vh;
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 16px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--cream);
+            z-index: 10;
+        }
+        
+        .header-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .header-action {
+            background: var(--earth);
+            color: var(--cream);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+        }
+        
+        /* Moodboard Grid */
+        .moodboard {
+            padding: 0 8px 8px;
+        }
+        
+        /* Masonry-style layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .grid-item {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Product Images */
+        .product-tile {
+            aspect-ratio: 1;
+        }
+        
+        .product-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-tile.tall {
+            aspect-ratio: 0.7;
+        }
+        
+        .product-tile.wide {
+            grid-column: span 2;
+            aspect-ratio: 2;
+        }
+        
+        .tile-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 50%, rgba(0,0,0,0.4));
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .product-tile:hover .tile-overlay {
+            opacity: 1;
+        }
+        
+        .tile-label {
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        /* Color Palette Tile */
+        .color-tile {
+            grid-column: span 2;
+            background: white;
+            padding: 14px;
+        }
+        
+        .color-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .color-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+        
+        .color-action {
+            font-size: 10px;
+            color: var(--earth);
+            text-decoration: none;
+        }
+        
+        .colors-row {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .color-swatch {
+            flex: 1;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        
+        .color-swatch:hover {
+            transform: scale(1.05);
+        }
+        
+        .color-swatch::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            color: var(--earth);
+            white-space: nowrap;
+        }
+        
+        /* Quote Tile */
+        .quote-tile {
+            background: var(--sage);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: white;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .quote-author {
+            font-size: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Keywords Tile */
+        .keywords-tile {
+            background: white;
+            padding: 14px;
+        }
+        
+        .keywords-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        
+        .keyword {
+            background: var(--sage-light);
+            color: var(--earth);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 14px;
+        }
+        
+        .keyword.primary {
+            background: var(--sage);
+            color: white;
+        }
+        
+        /* Voice Tile */
+        .voice-tile {
+            background: var(--earth);
+            padding: 16px;
+            grid-column: span 2;
+        }
+        
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .voice-icon {
+            font-size: 14px;
+        }
+        
+        .voice-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .voice-sample {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-style: italic;
+            color: white;
+            line-height: 1.5;
+        }
+        
+        /* Stat Tile */
+        .stat-tile {
+            background: white;
+            padding: 14px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            color: var(--sage);
+            margin-top: 2px;
+        }
+        
+        /* Values Tile */
+        .values-tile {
+            background: linear-gradient(135deg, rgba(139, 154, 125, 0.2) 0%, rgba(196, 167, 125, 0.2) 100%);
+            padding: 14px;
+        }
+        
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .value-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .value-icon {
+            font-size: 14px;
+        }
+        
+        .value-text {
+            font-size: 12px;
+            color: var(--earth);
+            font-weight: 500;
+        }
+        
+        /* AI Opportunity Tile */
+        .ai-tile {
+            grid-column: span 2;
+            background: white;
+            border: 2px dashed var(--sage);
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--sage);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .ai-suggestion {
+            font-size: 13px;
+            color: var(--earth);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .ai-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .ai-btn {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+        }
+        
+        .ai-btn.primary {
+            background: var(--earth);
+            color: var(--cream);
+        }
+        
+        .ai-btn.secondary {
+            background: var(--sage-light);
+            color: var(--earth);
+        }
+        
+        /* Touchpoint Tiles */
+        .touchpoint-tile {
+            background: white;
+            padding: 14px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        
+        .touchpoint-tile:hover {
+            transform: scale(0.98);
+        }
+        
+        .touchpoint-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .touchpoint-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .touchpoint-stat {
+            font-size: 10px;
+            color: var(--sage);
+            margin-top: 2px;
+        }
+        
+        /* Customer Love Tile */
+        .love-tile {
+            background: var(--honey);
+            padding: 14px;
+            aspect-ratio: auto;
+        }
+        
+        .love-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: var(--earth);
+            line-height: 1.4;
+        }
+        
+        .love-stars {
+            margin-top: 8px;
+            font-size: 12px;
+        }
+        
+        /* Bottom Actions */
+        .bottom-actions {
+            position: sticky;
+            bottom: 0;
+            background: var(--cream);
+            padding: 12px 16px 20px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid var(--sage-light);
+        }
+        
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--earth);
+            color: var(--cream);
+        }
+        
+        .action-btn.secondary {
+            background: white;
+            color: var(--earth);
+            border: 1px solid var(--sage-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">Your Brand Canvas</h1>
+            <a href="#" class="header-action">+ Add</a>
+        </header>
+        
+        <!-- Moodboard Grid -->
+        <div class="moodboard">
+            <div class="grid">
+                <!-- Hero Product -->
+                <div class="grid-item product-tile wide">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800&q=80" alt="Herbal tea blend">
+                    <div class="tile-overlay">
+                        <span class="tile-label">Calm & Restore · Bestseller</span>
+                    </div>
+                </div>
+                
+                <!-- Color Palette -->
+                <div class="grid-item color-tile">
+                    <div class="color-header">
+                        <span class="color-label">Your Palette</span>
+                        <a href="#" class="color-action">Extract from photo →</a>
+                    </div>
+                    <div class="colors-row">
+                        <div class="color-swatch" style="background: #8B9A7D" data-name="Sage"></div>
+                        <div class="color-swatch" style="background: #FAF8F5; border: 1px solid #E5E2DD" data-name="Cream"></div>
+                        <div class="color-swatch" style="background: #6B5B4F" data-name="Earth"></div>
+                        <div class="color-swatch" style="background: #C4A77D" data-name="Honey"></div>
+                        <div class="color-swatch" style="background: #D4C4B5" data-name="Linen"></div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="grid-item product-tile">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=80" alt="Tinctures">
+                    <div class="tile-overlay">
+                        <span class="tile-label">Sleep Tincture</span>
+                    </div>
+                </div>
+                
+                <!-- Quote -->
+                <div class="grid-item quote-tile">
+                    <p class="quote-text">"This tea changed my evenings completely"</p>
+                    <span class="quote-author">— Sarah M., Bristol</span>
+                </div>
+                
+                <!-- Keywords -->
+                <div class="grid-item keywords-tile">
+                    <div class="color-label">Brand Keywords</div>
+                    <div class="keywords-wrap">
+                        <span class="keyword primary">handcrafted</span>
+                        <span class="keyword primary">natural</span>
+                        <span class="keyword">calming</span>
+                        <span class="keyword">sustainable</span>
+                        <span class="keyword">Bristol</span>
+                        <span class="keyword">small batch</span>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="grid-item product-tile tall">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80" alt="Tea preparation">
+                    <div class="tile-overlay">
+                        <span class="tile-label">Behind the scenes</span>
+                    </div>
+                </div>
+                
+                <!-- Voice Sample -->
+                <div class="grid-item voice-tile">
+                    <div class="voice-header">
+                        <span class="voice-icon">✍️</span>
+                        <span class="voice-label">Your Voice</span>
+                    </div>
+                    <p class="voice-sample">"Brewed slowly, as all good things should be. This blend waited six months for the right chamomile harvest."</p>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid-item stat-tile">
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Rating on Etsy</div>
+                </div>
+                
+                <div class="grid-item stat-tile">
+                    <div class="stat-value">312</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                
+                <!-- Values -->
+                <div class="grid-item values-tile">
+                    <div class="color-label" style="margin-bottom: 10px">Your Values</div>
+                    <div class="value-item">
+                        <span class="value-icon">🌿</span>
+                        <span class="value-text">Sustainable sourcing</span>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">✋</span>
+                        <span class="value-text">Small batch care</span>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">💚</span>
+                        <span class="value-text">Gentle healing</span>
+                    </div>
+                </div>
+                
+                <!-- Customer Love -->
+                <div class="grid-item love-tile">
+                    <p class="love-quote">"The lavender truffles are pure magic. Please never stop making these!"</p>
+                    <div class="love-stars">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="grid-item product-tile">
+                    <img src="https://images.unsplash.com/photo-1606787364406-a3cdf06c6d0c?w=400&q=80" alt="Chocolates">
+                    <div class="tile-overlay">
+                        <span class="tile-label">Lavender Truffles</span>
+                    </div>
+                </div>
+                
+                <!-- Touchpoints -->
+                <div class="grid-item touchpoint-tile">
+                    <div class="touchpoint-icon">📸</div>
+                    <div class="touchpoint-name">Instagram</div>
+                    <div class="touchpoint-stat">1,847 followers</div>
+                </div>
+                
+                <div class="grid-item touchpoint-tile">
+                    <div class="touchpoint-icon">🛒</div>
+                    <div class="touchpoint-name">Etsy Shop</div>
+                    <div class="touchpoint-stat">87 reviews</div>
+                </div>
+                
+                <!-- AI Opportunity -->
+                <div class="grid-item ai-tile">
+                    <div class="ai-badge">✨ Opportunity</div>
+                    <p class="ai-suggestion">Your customers love sourcing stories. Share a photo from your Somerset herb supplier this week?</p>
+                    <div class="ai-actions">
+                        <a href="#" class="ai-btn primary">Create Post</a>
+                        <a href="#" class="ai-btn secondary">Remind Later</a>
+                    </div>
+                </div>
+                
+                <!-- More products -->
+                <div class="grid-item product-tile">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80" alt="Ingredients">
+                    <div class="tile-overlay">
+                        <span class="tile-label">Fresh ingredients</span>
+                    </div>
+                </div>
+                
+                <!-- Another quote -->
+                <div class="grid-item quote-tile" style="background: var(--earth)">
+                    <p class="quote-text">"Finally, products made with real intention"</p>
+                    <span class="quote-author">— Mark T., London</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Actions -->
+        <div class="bottom-actions">
+            <a href="#" class="action-btn secondary">📷 Add Photo</a>
+            <a href="#" class="action-btn primary">✨ Create Content</a>
+        </div>
+    </div>
+</body>
+</html>

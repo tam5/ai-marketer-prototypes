@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>Brand Mirror - Cleo's Herbal Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A7D;
+            --cream: #FAF8F5;
+            --earth: #6B5B4F;
+            --honey: #C4A77D;
+            --sage-light: rgba(139, 154, 125, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(180deg, var(--cream) 0%, #F5F2ED 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 375px;
+            min-height: 100vh;
+            background: var(--cream);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Hero - The Mirror */
+        .brand-hero {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.9);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                rgba(107, 91, 79, 0.1) 50%,
+                rgba(250, 248, 245, 0.95) 100%);
+        }
+        
+        .brand-essence {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+        }
+        
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--earth);
+            letter-spacing: -0.5px;
+        }
+        
+        .brand-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: var(--sage);
+            margin-top: 4px;
+        }
+        
+        /* AI Whisper - Floating insight */
+        .ai-whisper {
+            position: absolute;
+            top: 20px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 12px 16px;
+            max-width: 200px;
+            box-shadow: 0 4px 20px rgba(107, 91, 79, 0.1);
+            border: 1px solid rgba(139, 154, 125, 0.2);
+        }
+        
+        .whisper-icon {
+            width: 16px;
+            height: 16px;
+            background: var(--sage);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            margin-right: 6px;
+        }
+        
+        .whisper-text {
+            font-size: 12px;
+            color: var(--earth);
+            line-height: 1.4;
+        }
+        
+        /* Your Voice Section */
+        .section {
+            padding: 24px 20px;
+        }
+        
+        .section-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 12px;
+        }
+        
+        .voice-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(107, 91, 79, 0.06);
+        }
+        
+        .voice-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--earth);
+            line-height: 1.4;
+            position: relative;
+            padding-left: 16px;
+            border-left: 2px solid var(--honey);
+        }
+        
+        .voice-traits {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .trait {
+            background: var(--sage-light);
+            color: var(--earth);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        
+        /* Products - Your Creations */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .product-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-card.featured {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+        
+        .product-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .product-insight {
+            font-size: 11px;
+            color: var(--sage);
+            margin-top: 2px;
+        }
+        
+        /* Colors Section */
+        .colors-section {
+            background: white;
+            margin: 0 20px;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .color-swatch {
+            flex: 1;
+            height: 48px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .color-swatch::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--earth);
+            white-space: nowrap;
+        }
+        
+        /* AI Gentle Suggestion */
+        .ai-suggestion {
+            margin: 40px 20px 20px;
+            background: linear-gradient(135deg, rgba(139, 154, 125, 0.1) 0%, rgba(196, 167, 125, 0.1) 100%);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(139, 154, 125, 0.2);
+        }
+        
+        .suggestion-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .ai-badge {
+            background: var(--sage);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+        
+        .suggestion-title {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--earth);
+        }
+        
+        .suggestion-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--earth);
+            line-height: 1.5;
+        }
+        
+        .suggestion-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            background: var(--earth);
+            color: var(--cream);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 24px;
+            text-decoration: none;
+        }
+        
+        /* Values */
+        .values-section {
+            padding: 24px 20px;
+        }
+        
+        .values-grid {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+        }
+        
+        .value-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--sage-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .value-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--earth);
+        }
+        
+        .value-text p {
+            font-size: 12px;
+            color: var(--sage);
+            margin-top: 2px;
+        }
+        
+        /* Footer reflection */
+        .footer-reflection {
+            text-align: center;
+            padding: 32px 20px 40px;
+            border-top: 1px solid rgba(139, 154, 125, 0.15);
+            margin-top: 20px;
+        }
+        
+        .reflection-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: var(--sage);
+            max-width: 280px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero: The Mirror -->
+        <div class="brand-hero">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80" alt="Herbal tea preparation" class="hero-image">
+            <div class="hero-overlay"></div>
+            
+            <div class="ai-whisper">
+                <span class="whisper-icon">✨</span>
+                <span class="whisper-text">Your "calming blend" posts get 3x more saves</span>
+            </div>
+            
+            <div class="brand-essence">
+                <h1 class="brand-name">Cleo's Herbal Wellness</h1>
+                <p class="brand-tagline">Handcrafted with intention in Bristol</p>
+            </div>
+        </div>
+        
+        <!-- Your Voice -->
+        <section class="section">
+            <div class="section-label">Your Voice</div>
+            <div class="voice-card">
+                <p class="voice-quote">"Every blend tells a story of slow mornings and gentle healing"</p>
+                <div class="voice-traits">
+                    <span class="trait">Warm</span>
+                    <span class="trait">Nurturing</span>
+                    <span class="trait">Authentic</span>
+                    <span class="trait">Grounded</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Your Creations -->
+        <section class="section">
+            <div class="section-label">Your Creations</div>
+            <div class="products-grid">
+                <div class="product-card featured">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800&q=80" alt="Herbal tea blend">
+                    <div class="product-label">
+                        <div class="product-name">Calm & Restore Tea</div>
+                        <div class="product-insight">Your bestseller · 47 sold this month</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="Tincture bottles">
+                    <div class="product-label">
+                        <div class="product-name">Sleep Tincture</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606787364406-a3cdf06c6d0c?w=600&q=80" alt="Herbal chocolates">
+                    <div class="product-label">
+                        <div class="product-name">Lavender Truffles</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Your Colors -->
+        <div class="colors-section">
+            <div class="section-label">Your Palette</div>
+            <div class="color-palette">
+                <div class="color-swatch" style="background: #8B9A7D;" data-name="Sage"></div>
+                <div class="color-swatch" style="background: #FAF8F5; border: 1px solid #E8E5E0;" data-name="Cream"></div>
+                <div class="color-swatch" style="background: #6B5B4F;" data-name="Earth"></div>
+                <div class="color-swatch" style="background: #C4A77D;" data-name="Honey"></div>
+            </div>
+        </div>
+        
+        <!-- AI Suggestion -->
+        <div class="ai-suggestion">
+            <div class="suggestion-header">
+                <span class="ai-badge">Insight</span>
+                <span class="suggestion-title">Based on your brand</span>
+            </div>
+            <p class="suggestion-content">Your customers love stories of sourcing. Share a photo of your herb supplier at the Bristol market this week?</p>
+            <a href="#" class="suggestion-action">
+                Create Post <span>→</span>
+            </a>
+        </div>
+        
+        <!-- Your Values -->
+        <section class="values-section">
+            <div class="section-label">What You Stand For</div>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">🌿</div>
+                    <div class="value-text">
+                        <h4>Sustainable Sourcing</h4>
+                        <p>Local herbs, minimal waste</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✋</div>
+                    <div class="value-text">
+                        <h4>Small Batch Care</h4>
+                        <p>Every blend made by hand</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">💚</div>
+                    <div class="value-text">
+                        <h4>Gentle Healing</h4>
+                        <p>Natural wellness, no rush</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer Reflection -->
+        <footer class="footer-reflection">
+            <p class="reflection-text">This is who you are. Everything we suggest will feel like you.</p>
+        </footer>
+    </div>
+</body>
+</html>

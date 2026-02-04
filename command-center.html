@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>Command Center - Cleo's Herbal Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9A7D;
+            --cream: #FAF8F5;
+            --earth: #6B5B4F;
+            --honey: #C4A77D;
+            --sage-light: rgba(139, 154, 125, 0.12);
+            --success: #7DB88B;
+            --warning: #D4A853;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--earth);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 375px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #2D2622 0%, #1F1B18 100%);
+            color: white;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 16px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .brand-id {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: var(--sage);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .brand-text h1 {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .brand-text span {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .status-ring {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        /* Quick Stats Bar */
+        .stats-bar {
+            display: flex;
+            padding: 12px 16px;
+            gap: 8px;
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .stat-chip {
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .stat-chip .icon {
+            font-size: 12px;
+        }
+        
+        .stat-chip .value {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .stat-chip .label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .stat-chip.highlight {
+            background: rgba(125, 184, 139, 0.2);
+            border: 1px solid rgba(125, 184, 139, 0.3);
+        }
+        
+        .stat-chip.highlight .value {
+            color: var(--success);
+        }
+        
+        /* Identity Panel */
+        .panel {
+            margin: 12px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        .panel-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .panel-action {
+            font-size: 10px;
+            color: var(--sage);
+        }
+        
+        .identity-content {
+            padding: 14px;
+        }
+        
+        .identity-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .identity-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .id-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+            width: 50px;
+            flex-shrink: 0;
+        }
+        
+        .id-value {
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            flex: 1;
+        }
+        
+        .id-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .id-tag {
+            background: rgba(139, 154, 125, 0.25);
+            color: var(--sage);
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        .color-dots {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+        }
+        
+        /* Products Panel */
+        .products-list {
+            padding: 0 14px 14px;
+        }
+        
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .product-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .product-name {
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .product-meta {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .product-stat {
+            text-align: right;
+        }
+        
+        .product-stat .num {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        .product-stat .lbl {
+            font-size: 9px;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 12px 12px;
+        }
+        
+        .metric-cell {
+            background: rgba(30, 26, 23, 0.95);
+            padding: 14px 10px;
+            text-align: center;
+        }
+        
+        .metric-icon {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .metric-label {
+            font-size: 9px;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+        
+        .metric-trend {
+            font-size: 10px;
+            color: var(--success);
+            margin-top: 4px;
+        }
+        
+        /* Opportunities Panel */
+        .opportunities-list {
+            padding: 0 14px 14px;
+        }
+        
+        .opportunity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .opportunity-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .opp-priority {
+            width: 4px;
+            height: 32px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        
+        .opp-priority.high {
+            background: var(--success);
+        }
+        
+        .opp-priority.medium {
+            background: var(--honey);
+        }
+        
+        .opp-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .opp-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .opp-reason {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .opp-action {
+            width: 32px;
+            height: 32px;
+            background: var(--sage);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px 12px;
+            overflow-x: auto;
+        }
+        
+        .quick-action {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .quick-action .icon {
+            width: 36px;
+            height: 36px;
+            background: var(--sage);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .quick-action .label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Activity Feed */
+        .activity-feed {
+            padding: 0 14px 14px;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-text {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .activity-text strong {
+            color: var(--sage);
+        }
+        
+        .activity-time {
+            font-size: 10px;
+            color: rgba(255,255,255,0.3);
+            margin-top: 2px;
+        }
+        
+        /* Voice Quick Ref */
+        .voice-ref {
+            margin: 0 12px 12px;
+            background: rgba(139, 154, 125, 0.15);
+            border: 1px solid rgba(139, 154, 125, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        
+        .voice-ref-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        
+        .voice-ref-header span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--sage);
+        }
+        
+        .voice-sample {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.4;
+        }
+        
+        /* Bottom Bar */
+        .bottom-bar {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(transparent, rgba(31, 27, 24, 0.95) 20%);
+            padding: 20px 12px 16px;
+        }
+        
+        .main-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--sage);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            width: 100%;
+        }
+        
+        .main-action .sparkle {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand-id">
+                <div class="brand-logo">🌿</div>
+                <div class="brand-text">
+                    <h1>Cleo's Herbal Wellness</h1>
+                    <span>Bristol, UK · Est. 2021</span>
+                </div>
+            </div>
+            <div class="status-ring">89</div>
+        </header>
+        
+        <!-- Quick Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-chip highlight">
+                <span class="icon">📈</span>
+                <span class="value">+18%</span>
+                <span class="label">growth</span>
+            </div>
+            <div class="stat-chip">
+                <span class="icon">👥</span>
+                <span class="value">1.8k</span>
+                <span class="label">followers</span>
+            </div>
+            <div class="stat-chip">
+                <span class="icon">⭐</span>
+                <span class="value">4.9</span>
+                <span class="label">rating</span>
+            </div>
+            <div class="stat-chip">
+                <span class="icon">🔄</span>
+                <span class="value">68%</span>
+                <span class="label">repeat</span>
+            </div>
+        </div>
+        
+        <!-- Identity Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Brand Identity</span>
+                <span class="panel-action">Edit →</span>
+            </div>
+            <div class="identity-content">
+                <div class="identity-row">
+                    <span class="id-label">Voice</span>
+                    <div class="id-tags">
+                        <span class="id-tag">Warm</span>
+                        <span class="id-tag">Nurturing</span>
+                        <span class="id-tag">Authentic</span>
+                    </div>
+                </div>
+                <div class="identity-row">
+                    <span class="id-label">Values</span>
+                    <span class="id-value">Sustainable · Small batch · Natural healing</span>
+                </div>
+                <div class="identity-row">
+                    <span class="id-label">Colors</span>
+                    <div class="color-dots">
+                        <div class="color-dot" style="background: #8B9A7D"></div>
+                        <div class="color-dot" style="background: #FAF8F5; border: 1px solid rgba(255,255,255,0.2)"></div>
+                        <div class="color-dot" style="background: #6B5B4F"></div>
+                        <div class="color-dot" style="background: #C4A77D"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-cell">
+                <div class="metric-icon">💰</div>
+                <div class="metric-value">£1.8k</div>
+                <div class="metric-label">This Month</div>
+                <div class="metric-trend">↑ 12%</div>
+            </div>
+            <div class="metric-cell">
+                <div class="metric-icon">📦</div>
+                <div class="metric-value">47</div>
+                <div class="metric-label">Orders</div>
+                <div class="metric-trend">↑ 8%</div>
+            </div>
+            <div class="metric-cell">
+                <div class="metric-icon">💬</div>
+                <div class="metric-value">6.2%</div>
+                <div class="metric-label">Engagement</div>
+                <div class="metric-trend">↑ 2.1%</div>
+            </div>
+        </div>
+        
+        <!-- Products Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Products</span>
+                <span class="panel-action">View All →</span>
+            </div>
+            <div class="products-list">
+                <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=200&q=80" class="product-thumb" alt="Tea">
+                    <div class="product-info">
+                        <div class="product-name">Calm & Restore Tea</div>
+                        <div class="product-meta">Bestseller · £12.50</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="num">47</div>
+                        <div class="lbl">sold</div>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=200&q=80" class="product-thumb" alt="Tincture">
+                    <div class="product-info">
+                        <div class="product-name">Sleep Tincture</div>
+                        <div class="product-meta">Popular · £18.00</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="num">28</div>
+                        <div class="lbl">sold</div>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1606787364406-a3cdf06c6d0c?w=200&q=80" class="product-thumb" alt="Chocolates">
+                    <div class="product-info">
+                        <div class="product-name">Lavender Truffles</div>
+                        <div class="product-meta">New · £8.50</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="num" style="color: var(--honey)">23</div>
+                        <div class="lbl">waitlist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="#" class="quick-action">
+                <div class="icon">📝</div>
+                <span class="label">New Post</span>
+            </a>
+            <a href="#" class="quick-action">
+                <div class="icon">📊</div>
+                <span class="label">Analytics</span>
+            </a>
+            <a href="#" class="quick-action">
+                <div class="icon">📷</div>
+                <span class="label">Photos</span>
+            </a>
+            <a href="#" class="quick-action">
+                <div class="icon">💬</div>
+                <span class="label">Messages</span>
+            </a>
+        </div>
+        
+        <!-- Opportunities Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">AI Opportunities</span>
+                <span class="panel-action">See All →</span>
+            </div>
+            <div class="opportunities-list">
+                <div class="opportunity-item">
+                    <div class="opp-priority high"></div>
+                    <div class="opp-content">
+                        <div class="opp-title">Share your sourcing story</div>
+                        <div class="opp-reason">Your behind-scenes posts get 3x saves</div>
+                    </div>
+                    <div class="opp-action">→</div>
+                </div>
+                <div class="opportunity-item">
+                    <div class="opp-priority high"></div>
+                    <div class="opp-content">
+                        <div class="opp-title">Launch chocolate subscription</div>
+                        <div class="opp-reason">23 people on waitlist</div>
+                    </div>
+                    <div class="opp-action">→</div>
+                </div>
+                <div class="opportunity-item">
+                    <div class="opp-priority medium"></div>
+                    <div class="opp-content">
+                        <div class="opp-title">Reply to Sarah's review</div>
+                        <div class="opp-reason">Builds community · 2 days old</div>
+                    </div>
+                    <div class="opp-action">→</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Voice Quick Reference -->
+        <div class="voice-ref">
+            <div class="voice-ref-header">
+                <span>✍️</span>
+                <span>Your Voice</span>
+            </div>
+            <p class="voice-sample">"Brewed slowly, as all good things should be..."</p>
+        </div>
+        
+        <!-- Activity Feed -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Recent Activity</span>
+            </div>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-icon">⭐</div>
+                    <div class="activity-content">
+                        <div class="activity-text">New 5-star review from <strong>Sarah M.</strong></div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">📦</div>
+                    <div class="activity-content">
+                        <div class="activity-text"><strong>3 orders</strong> received on Etsy</div>
+                        <div class="activity-time">5 hours ago</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">❤️</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Your post got <strong>127 likes</strong></div>
+                        <div class="activity-time">Yesterday</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <a href="#" class="main-action">
+                <span class="sparkle">✨</span>
+                Create Content
+            </a>
+        </div>
+    </div>
+</body>
+</html>
