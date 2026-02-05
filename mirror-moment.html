@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Marketer — Mirror Moment Prototype (Cleo's Clay)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-white: #FDFBF7;
+            --cream: #F5F0E8;
+            --sand: #E8DFD0;
+            --terracotta: #C4856A;
+            --terracotta-deep: #A8654A;
+            --sage: #7D9A6E;
+            --sage-soft: #E2EBD8;
+            --ocean: #5B8FA8;
+            --ink: #2D2A26;
+            --stone: #6B6358;
+            --stone-light: #9A938A;
+            --positive: #5B9A6E;
+            --positive-bg: #E8F2E8;
+            --warning: #D4A853;
+            --warning-bg: #FBF4E4;
+            --accent: var(--terracotta);
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: #E8E4DE;
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .prototype-header {
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--stone);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--sand);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .step-dot.active { background: var(--terracotta); transform: scale(1.2); }
+        .step-dot.done { background: var(--sage); }
+
+        .phone-frame {
+            width: 375px;
+            min-height: 720px;
+            background: var(--warm-white);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15), 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            min-height: 720px;
+            animation: screenIn 0.5s ease;
+        }
+        .screen.active { display: flex; }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ SCREEN 1: ENTRY ============ */
+        .entry-screen {
+            padding: 60px 28px 40px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(165deg, var(--warm-white) 0%, var(--cream) 100%);
+        }
+
+        .entry-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--cream);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 32px;
+        }
+
+        .entry-screen h1 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--ink);
+        }
+
+        .entry-screen p {
+            color: var(--stone);
+            font-size: 15px;
+            margin-bottom: 36px;
+            max-width: 300px;
+        }
+
+        .entry-input-group {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .entry-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--sand);
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            background: white;
+            outline: none;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+
+        .entry-input:focus { border-color: var(--terracotta); }
+
+        .entry-input::placeholder { color: var(--stone-light); }
+
+        .entry-btn {
+            margin-top: 16px;
+            width: 100%;
+            padding: 14px;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .entry-btn:hover { background: var(--terracotta-deep); transform: translateY(-1px); }
+
+        .entry-footnote {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--stone-light);
+        }
+
+        /* ============ SCREEN 2: DISCOVERING ============ */
+        .discovering-screen {
+            padding: 60px 28px 40px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--warm-white);
+        }
+
+        .discover-animation {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--terracotta), var(--sage), var(--ocean), var(--terracotta));
+            animation: discoverSpin 3s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .discover-animation-inner {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        @keyframes discoverSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .discovering-screen h2 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .discover-status {
+            color: var(--stone);
+            font-size: 14px;
+            margin-bottom: 32px;
+            min-height: 44px;
+        }
+
+        .discover-checklist {
+            text-align: left;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .discover-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--stone-light);
+            transition: all 0.4s ease;
+        }
+
+        .discover-item.found {
+            color: var(--ink);
+        }
+
+        .discover-item .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--sand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .discover-item.found .check {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: white;
+        }
+
+        /* ============ SCREEN 3: MIRROR MOMENT ============ */
+        .mirror-screen {
+            padding: 40px 24px 32px;
+            background: var(--warm-white);
+        }
+
+        .mirror-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .mirror-header .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--terracotta);
+            margin-bottom: 8px;
+        }
+
+        .mirror-header h2 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--cream);
+        }
+
+        .brand-card .card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--stone-light);
+            margin-bottom: 10px;
+        }
+
+        .brand-essence {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+
+        .brand-voice-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .voice-tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .voice-tag.warm { background: #FFF0E8; color: var(--terracotta-deep); }
+        .voice-tag.craft { background: var(--sage-soft); color: #4A6B3E; }
+        .voice-tag.story { background: #E8EFF5; color: #4A6B8A; }
+
+        .channel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .channel-item {
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            border: 1px solid var(--cream);
+            text-align: center;
+        }
+
+        .channel-item .emoji { font-size: 20px; margin-bottom: 6px; }
+        .channel-item .name { font-size: 12px; color: var(--stone); margin-bottom: 4px; }
+
+        .channel-item .status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .status-strong { background: var(--positive-bg); color: var(--positive); }
+        .status-growing { background: var(--warning-bg); color: var(--warning); }
+        .status-missing { background: #F5E8E8; color: #A85B5B; }
+
+        .mirror-quote {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--stone);
+            line-height: 1.5;
+            font-style: italic;
+            position: relative;
+        }
+
+        .mirror-quote::before {
+            content: '"';
+            font-family: var(--font-display);
+            font-size: 48px;
+            color: var(--terracotta);
+            position: absolute;
+            top: 2px;
+            left: 12px;
+            opacity: 0.4;
+        }
+
+        .mirror-quote p { padding-left: 24px; }
+
+        .mirror-cta {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .feels-right-btn {
+            padding: 14px 40px;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .feels-right-btn:hover { background: var(--terracotta-deep); }
+
+        .refine-link {
+            display: block;
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--stone-light);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* ============ SCREEN 4: FIRST ACTION ============ */
+        .action-screen {
+            padding: 40px 24px 32px;
+            background: var(--warm-white);
+        }
+
+        .action-header {
+            margin-bottom: 20px;
+        }
+
+        .action-header .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--sage);
+            margin-bottom: 4px;
+        }
+
+        .action-header h2 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .action-header p {
+            color: var(--stone);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .email-preview {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--cream);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .email-preview-bar {
+            padding: 12px 16px;
+            background: var(--cream);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--stone);
+        }
+
+        .email-preview-bar .tag {
+            background: var(--sage-soft);
+            color: var(--sage);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .email-body {
+            padding: 20px;
+        }
+
+        .email-subject {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .email-content {
+            font-size: 14px;
+            color: var(--stone);
+            line-height: 1.7;
+        }
+
+        .email-content p { margin-bottom: 12px; }
+
+        .email-content .highlight {
+            background: #FFF8E8;
+            border-left: 3px solid var(--warning);
+            padding: 8px 12px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 12px;
+            color: var(--stone);
+        }
+
+        .email-content .highlight em { color: var(--ink); font-style: normal; font-weight: 500; }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .action-btn.primary {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: var(--stone);
+            border: 1.5px solid var(--sand);
+        }
+
+        .action-btn:hover { transform: translateY(-1px); }
+
+        .autocomplete-hint {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: var(--sage-soft);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--stone);
+        }
+
+        .autocomplete-hint .sparkle { font-size: 18px; }
+
+        /* ============ SCREEN 5: DOPAMINE HIT ============ */
+        .success-screen {
+            padding: 60px 28px 40px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(165deg, var(--warm-white) 0%, var(--sage-soft) 100%);
+        }
+
+        .success-check {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--sage);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 28px;
+            animation: successPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .success-screen h2 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .success-screen .subtitle {
+            color: var(--stone);
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .success-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .success-stat {
+            text-align: center;
+        }
+
+        .success-stat .number {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--sage);
+        }
+
+        .success-stat .label {
+            font-size: 12px;
+            color: var(--stone-light);
+            margin-top: 2px;
+        }
+
+        .whats-next {
+            width: 100%;
+            max-width: 300px;
+            text-align: left;
+        }
+
+        .whats-next h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--stone-light);
+            margin-bottom: 12px;
+        }
+
+        .next-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--cream);
+        }
+
+        .next-item:hover { border-color: var(--sage); transform: translateX(4px); }
+
+        .next-item .icon { font-size: 20px; }
+        .next-item .text { flex: 1; }
+        .next-item .title { font-size: 14px; font-weight: 500; }
+        .next-item .desc { font-size: 12px; color: var(--stone-light); }
+        .next-item .arrow { color: var(--stone-light); font-size: 14px; }
+
+        /* ============ ANNOTATIONS ============ */
+        .annotation-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background: var(--ink);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .annotation {
+            display: none;
+            background: #1a1a2e;
+            color: #E8E8E8;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+
+        .annotation strong { color: var(--terracotta); }
+
+        body.show-annotations .annotation { display: block; }
+    </style>
+</head>
+<body>
+    <div class="prototype-header">AI MARKETER — MIRROR MOMENT PROTOTYPE</div>
+
+    <div class="step-indicator">
+        <div class="step-dot active" onclick="goToScreen(0)"></div>
+        <div class="step-dot" onclick="goToScreen(1)"></div>
+        <div class="step-dot" onclick="goToScreen(2)"></div>
+        <div class="step-dot" onclick="goToScreen(3)"></div>
+        <div class="step-dot" onclick="goToScreen(4)"></div>
+    </div>
+
+    <div class="phone-frame">
+        <!-- SCREEN 1: ENTRY -->
+        <div class="screen entry-screen active" id="screen-0">
+            <div class="entry-icon">🎨</div>
+            <h1>Let's find your brand</h1>
+            <p>We'll look at what you've already built and show you what we see.</p>
+            <div class="entry-input-group">
+                <input type="text" class="entry-input" value="cleosclay.com" placeholder="your website or store URL" readonly>
+                <button class="entry-btn" onclick="goToScreen(1)">Discover my brand →</button>
+            </div>
+            <div class="entry-footnote">We'll check your website, social, and reviews. Takes about 30 seconds.</div>
+
+            <div class="annotation">
+                <strong>Design Principle:</strong> "The system discovers, not asks." Minimal input — just a URL. No forms, no questionnaires. We earn trust by showing we can figure it out ourselves.
+            </div>
+        </div>
+
+        <!-- SCREEN 2: DISCOVERING -->
+        <div class="screen discovering-screen" id="screen-1">
+            <div class="discover-animation">
+                <div class="discover-animation-inner">🔍</div>
+            </div>
+            <h2>Discovering Cleo's Clay</h2>
+            <div class="discover-status" id="discover-status">Scanning your Shopify store...</div>
+
+            <div class="discover-checklist">
+                <div class="discover-item" id="d-1">
+                    <div class="check">✓</div>
+                    <span>Shopify store — 47 products found</span>
+                </div>
+                <div class="discover-item" id="d-2">
+                    <div class="check">✓</div>
+                    <span>Instagram — @cleosclay, 2,418 followers</span>
+                </div>
+                <div class="discover-item" id="d-3">
+                    <div class="check">✓</div>
+                    <span>Visual identity — warm earth tones detected</span>
+                </div>
+                <div class="discover-item" id="d-4">
+                    <div class="check">✓</div>
+                    <span>Brand voice — personal, story-driven</span>
+                </div>
+                <div class="discover-item" id="d-5">
+                    <div class="check">✓</div>
+                    <span>No email marketing found — opportunity!</span>
+                </div>
+            </div>
+
+            <div class="annotation">
+                <strong>The Trust Builder:</strong> This isn't just a loading screen. Each discovered item proves competence. The user thinks "it actually found my Instagram" and "it can tell my colors are earthy." Trust builds with each checkmark.
+            </div>
+        </div>
+
+        <!-- SCREEN 3: THE MIRROR MOMENT -->
+        <div class="screen mirror-screen" id="screen-2">
+            <div class="mirror-header">
+                <div class="label">Your Brand, As We See It</div>
+                <h2>Cleo's Clay</h2>
+            </div>
+
+            <div class="brand-card">
+                <div class="card-label">Brand Essence</div>
+                <div class="brand-essence">Handcrafted calm for everyday living</div>
+                <div class="brand-voice-tags" style="margin-top: 12px;">
+                    <span class="voice-tag warm">Warm & Personal</span>
+                    <span class="voice-tag craft">Craft-Forward</span>
+                    <span class="voice-tag story">Story-Driven</span>
+                </div>
+            </div>
+
+            <div class="channel-grid">
+                <div class="channel-item">
+                    <div class="emoji">🛍️</div>
+                    <div class="name">Shopify</div>
+                    <div class="status status-strong">Strong</div>
+                </div>
+                <div class="channel-item">
+                    <div class="emoji">📸</div>
+                    <div class="name">Instagram</div>
+                    <div class="status status-growing">Growing</div>
+                </div>
+                <div class="channel-item">
+                    <div class="emoji">📧</div>
+                    <div class="name">Email</div>
+                    <div class="status status-missing">Not Yet</div>
+                </div>
+                <div class="channel-item">
+                    <div class="emoji">📍</div>
+                    <div class="name">Google</div>
+                    <div class="status status-missing">Not Yet</div>
+                </div>
+            </div>
+
+            <div class="mirror-quote">
+                <p>Your customers come to you because you're <em>not</em> mass-produced — they're buying a piece of your story. Your process videos get 3× the engagement of product shots. Your biggest untapped opportunity? Email. Your repeat buyers would love hearing from you directly.</p>
+            </div>
+
+            <div class="mirror-cta">
+                <button class="feels-right-btn" onclick="goToScreen(3)">Yes, this feels right ✨</button>
+                <span class="refine-link">Let me refine a few things</span>
+            </div>
+
+            <div class="annotation">
+                <strong>THE MIRROR MOMENT.</strong> This is the screen that earns trust. The user should think: "Oh wow, it actually gets what I'm doing." The brand essence, voice tags, and insight quote all demonstrate comprehension, not just data. The CTA is emotional ("feels right") not transactional ("continue").
+            </div>
+        </div>
+
+        <!-- SCREEN 4: FIRST ACTION -->
+        <div class="screen action-screen" id="screen-3">
+            <div class="action-header">
+                <div class="label">Your First Campaign</div>
+                <h2>Welcome your people back</h2>
+                <p>We drafted this in your voice — tweak anything that doesn't feel like you.</p>
+            </div>
+
+            <div class="email-preview">
+                <div class="email-preview-bar">
+                    <span>Preview — Email Campaign</span>
+                    <span class="tag">AI Draft</span>
+                </div>
+                <div class="email-body">
+                    <div class="email-subject">A little something from the wheel 🫶</div>
+                    <div class="email-content">
+                        <p>Hey there,</p>
+                        <p>It's Cleo. I've been at the wheel a lot lately — there's something about February that makes me reach for warmer glazes and rounder forms.</p>
+                        <p>I wanted to share what's been coming out of the studio, and give you first look before anything hits the shop.</p>
+                        <div class="highlight">
+                            <em>↑ Tapping into her "personal, story-driven" voice.</em> The system knows Cleo talks to customers like friends, not transactions.
+                        </div>
+                        <p>A few new pieces are drying on the shelf right now — a set of nesting bowls in this sage glaze I've been obsessing over, and some mugs that are heavier than usual (in a good way).</p>
+                        <p>I'll drop them in the shop this Friday at noon. Just wanted you to know first. 🤎</p>
+                        <p>— Cleo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn secondary">✏️ Edit</button>
+                <button class="action-btn primary" onclick="goToScreen(4)">Looks great, send it →</button>
+            </div>
+
+            <div class="autocomplete-hint">
+                <span class="sparkle">✨</span>
+                <span>We wrote this based on your Instagram tone and recent product photos. <strong>Every campaign learns more about your voice.</strong></span>
+            </div>
+
+            <div class="annotation">
+                <strong>First Action = First Value.</strong> The user accomplished something real in under 5 minutes. The email is pre-drafted in HER voice (proven by the highlight annotation). "Autocomplete on steroids" — we anticipated what she'd write and she only has to approve or tweak. Low decision cost, high dopamine.
+            </div>
+        </div>
+
+        <!-- SCREEN 5: DOPAMINE HIT -->
+        <div class="screen success-screen" id="screen-4">
+            <div class="success-check">✓</div>
+            <h2>You just reached your people</h2>
+            <div class="subtitle">Campaign sent to 0 subscribers — let's grow that list</div>
+
+            <div class="success-stats">
+                <div class="success-stat">
+                    <div class="number">1</div>
+                    <div class="label">Campaign sent</div>
+                </div>
+                <div class="success-stat">
+                    <div class="number">4</div>
+                    <div class="label">Minutes total</div>
+                </div>
+                <div class="success-stat">
+                    <div class="number">2</div>
+                    <div class="label">Channels found</div>
+                </div>
+            </div>
+
+            <div class="whats-next">
+                <h3>What's next for Cleo's Clay</h3>
+                <div class="next-item">
+                    <div class="icon">📬</div>
+                    <div class="text">
+                        <div class="title">Grow your email list</div>
+                        <div class="desc">Add a signup form to your Shopify store</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </div>
+                <div class="next-item">
+                    <div class="icon">📸</div>
+                    <div class="text">
+                        <div class="title">Instagram content plan</div>
+                        <div class="desc">3 posts/week, optimized for your best formats</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </div>
+                <div class="next-item">
+                    <div class="icon">📍</div>
+                    <div class="text">
+                        <div class="title">Claim your Google presence</div>
+                        <div class="desc">You're missing local search traffic</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </div>
+            </div>
+
+            <div class="annotation">
+                <strong>The Dopamine Hit + Next Actions.</strong> Progress feels tangible. Stats celebrate what was accomplished (even if small). Next steps are pre-prioritized — no decision fatigue. Each one is a click away, not a project to figure out. "Gamification of improving the brand."
+            </div>
+        </div>
+    </div>
+
+    <button class="annotation-toggle" onclick="document.body.classList.toggle('show-annotations')">
+        💡 Toggle Design Notes
+    </button>
+
+    <script>
+        let currentScreen = 0;
+        const totalScreens = 5;
+
+        function goToScreen(n) {
+            if (n === 1 && currentScreen === 0) {
+                // Trigger discovery animation
+                showScreen(1);
+                runDiscovery();
+                return;
+            }
+            showScreen(n);
+        }
+
+        function showScreen(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + n).classList.add('active');
+
+            document.querySelectorAll('.step-dot').forEach((d, i) => {
+                d.classList.remove('active', 'done');
+                if (i === n) d.classList.add('active');
+                if (i < n) d.classList.add('done');
+            });
+
+            currentScreen = n;
+        }
+
+        function runDiscovery() {
+            const items = [
+                { id: 'd-1', status: 'Scanning your Shopify store...', delay: 800 },
+                { id: 'd-2', status: 'Finding your social presence...', delay: 1600 },
+                { id: 'd-3', status: 'Analyzing visual identity...', delay: 2400 },
+                { id: 'd-4', status: 'Reading your brand voice...', delay: 3200 },
+                { id: 'd-5', status: 'Checking marketing channels...', delay: 4000 }
+            ];
+
+            items.forEach(item => {
+                setTimeout(() => {
+                    document.getElementById(item.id).classList.add('found');
+                    document.getElementById('discover-status').textContent = item.status;
+                }, item.delay);
+            });
+
+            setTimeout(() => {
+                document.getElementById('discover-status').textContent = 'Done! Here\'s what we found →';
+                setTimeout(() => goToScreen(2), 800);
+            }, 5000);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentScreen < totalScreens - 1) goToScreen(currentScreen + 1);
+            if (e.key === 'ArrowLeft' && currentScreen > 0) goToScreen(currentScreen - 1);
+        });
+    </script>
+</body>
+</html>
